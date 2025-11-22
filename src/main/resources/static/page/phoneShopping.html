@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/lib/layui-v2.5.5/css/layui.css}">
+    <script th:src="@{/js/jquery-3.6.0.js}" ></script>
+    <link rel="stylesheet" th:href="@{/css/phoneshop.css}">
+    </link>
+</head>
+<body>
+<div>
+    <div>
+        <header class="header" id="main-header">
+            <div>
+                <span>vivo X200</span>
+                <img th:src="@{/images/logo1.jpg}" alt="img">
+            </div>
+            <ul>
+                <li><a th:href="@{/phone/phone}">首页</a></li>
+                <li class="menu-item" data-series="vivo系列">
+                    <a>vivo系列</a>
+                    <div class="content-section" id="content-menu">
+
+                    </div>
+                </li>
+                <li><a th:href="@{/phone/phone}">vivo系列</a></li>
+                <li><a>系列2</a></li>
+                <li><a>系列3</a></li>
+                <li><a>系列4</a></li>
+                <li><a>配件</a></li>
+                <li><a>服务</a></li>
+                <li><a>个人中心</a></li>
+            </ul>
+            <div class="nav">
+                <input type="text" placeholder="搜索">
+                <button class="btn">搜索</button>
+            </div>
+        </header>
+    </div>
+</div>
+
+<div class="container">
+    <div class="title" id="pro title">
+        <span>我的购物车</span>
+        <a th:href="@{/phone/bought}">继续购物</a>
+    </div>
+    <div class="orders-head" id="orders header">
+        <table>
+            <tr>
+                <td id="shopNumber"></td>
+                <td>商品名称</td>
+                <td>价格(元)</td>
+                <td>数量</td>
+                <td>套餐</td>
+                <td>小计(元)</td>
+                <td>操作</td>
+            </tr>
+        </table>
+    </div>
+    <div class="select buy" id="selectBuy">
+        <ul>
+            <li id="selectAll">
+                <input type="checkbox" id="check" class="checkbox"></input>
+                全选
+            </li>
+            <li id="deleteAll">
+                删除所有商品
+            </li>
+        </ul>
+
+        <div class="total">
+            <p id="totalPrice">
+                总价:
+                <span id="total-price"></span>
+            </p>
+            <div class="btn">
+                <button>去结算</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<script>
+    //获取商品信息
+    document.addEventListener('DOMContentLoaded', function() {
+        $.ajax({
+            url: '/x-phone/shop/getShopInfo',
+            type: 'GET',
+            dataType: 'json',
+            success: function(data) {
+                if(Array.isArray(data)){
+                    getPhoneInfo(data);
+                }
+            },
+            error: function(xhr, status, error) {
+                console.log(error);
+            }
+        })
+
+        function getPhoneInfo(data) {
+         var container=document.querySelector('.container');
+         var td=document.getElementById('shopNumber');
+         td.innerText='共'+data.length+'件商品';
+
+         const fragment=document.createDocumentFragment();
+         data.forEach(function(item){
+             const div=document.createElement('div');
+             div.id='phone-list';
+             const table=document.createElement('table');
+             table.className='shop-table';
+             const tr=document.createElement('tr');
+             tr.className='pro-line';
+             tr.id='pro-line-${index}'
+
+             //选择框
+             const td1=document.createElement('td');
+             td.clsssName='check-col';
+             const input=document.createElement('input');
+             input.id='checkbox';
+             input.type='checkbox';
+             td1.appendChild(input);
+
+
+             //图片
+             const td2=document.createElement('td');
+             td2.className='img-col';
+             const  img=document.createElement('img');
+             img.className='phone-img';
+             img.src=item.pimg;
+             td2.appendChild(img);
+
+             //手机型号+颜色
+             const td3=document.createElement('td');
+             td3.className='goods-col';
+             const span1=document.createElement('span');
+             span1.className='phone-name';
+             span1.setAttribute('data-phone-name', item.pname)
+             span1.innerText=item.pname;
+             const span2=document.createElement('span');
+             span2.className='phone-type-color';
+             span2.setAttribute('data-phone-type', item.pversion);
+             span2.setAttribute('data-phone-color', item.pcolor);
+             span2.innerText=item.pversion+'|'+item.pcolor;
+             td3.appendChild(span1);
+             td3.appendChild(span2);
+
+
+             //价格
+             const td4=document.createElement('td');
+             td4.className='price-col';
+             const div2=document.createElement('div');
+             div2.className='price-item';
+             div2.setAttribute('data-base-price', item.pprice);
+             div2.innerText=item.pprice;
+             td4.appendChild(div2);
+
+
+             //更改数量
+             const td5=document.createElement('td');
+             td5.className='num-col';
+             const span3=document.createElement('span');
+             const a1=document.createElement('a');
+             a1.className='reduce-num';
+             a1.innerText='-';
+             const  input1=document.createElement('input');
+             input1.className='num-input';
+             input1.type='text';
+             input1.value=item.pnumber;
+             const a2=document.createElement('a');
+             a2.className='add-num';
+             a2.innerText='+';
+             span3.appendChild(a1);
+             span3.appendChild(input1);
+             span3.appendChild(a2);
+             td5.appendChild(span3);
+
+             //手机套餐
+             const td6=document.createElement('td');
+             td6.className='phone-package';
+             const span4=document.createElement('span');
+             span4.innerText=item.pgifts;
+             td6.appendChild(span4);
+
+            //小计
+             const td7=document.createElement('td');
+             td7.className='total-col';
+             td7.id='total-${index}';
+             td7.innerText=parseFloat(item.pprice) * parseFloat(item.pnumber);
+
+             //删除
+             const td8=document.createElement('td');
+             td8.className='operate-col';
+             const div3=document.createElement('div');
+             div3.className='delete-item';
+             div3.innerText='删除';
+             td8.appendChild(div3);
+             tr.appendChild(td1);
+             tr.appendChild(td2);
+             tr.appendChild(td3);
+             tr.appendChild(td4);
+             tr.appendChild(td5);
+             tr.appendChild(td6);
+             tr.appendChild(td7);
+             tr.appendChild(td8);
+             table.appendChild(tr);
+             div.appendChild(table);
+             fragment.appendChild(div);
+         })
+            container.appendChild(fragment)
+        }
+
+
+
+// 更新数量逻辑
+        document.getElementById('total-price').textContent='0.00';
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('add-num')) {
+
+                handleQuantityChange(event.target.closest('.num-col'), 1);
+
+            } else if (event.target.classList.contains('reduce-num')) {
+                handleQuantityChange(event.target.closest('.num-col'), -1);
+
+            }
+            if(event.target.classList.contains('delete-item')){
+                handleDeleteItem(event.target.closest('.pro-line'))
+            }else if(event.target.id==='deleteAll'){
+
+                var ponelist=event.target.parentNode.closest('.container').querySelectorAll('#phone-list');
+                deleteAll(ponelist);
+
+            }
+
+        });
+
+        function handleQuantityChange(numCol, change) {
+            const input = numCol.querySelector('.num-input');
+            let value = parseInt(input.value, 10);
+            value += change;
+
+            if (value > 0 && value <= 5) {
+                input.value = value;
+                 // var inputValue=input.value;
+                updateTotal(numCol.closest('.pro-line'));
+            } else if (value < 1) {
+                alert("购买数量不能小于1");
+                input.value = 1;
+            } else if (value > 5) {
+                alert("购买数量不能大于5");
+
+                input.value = 5;
+            }
+        }
+        // 更新小计
+            function updateTotal(row) {
+                const basePrice = parseFloat(row.querySelector('.price-item').getAttribute('data-base-price')) || 0;
+                const quantity = parseInt(row.querySelector('.num-input').value, 10) || 1;
+                const totalCell = row.querySelector('.total-col');
+                const totalPrice = ((basePrice*quantity)).toFixed(2);
+                totalCell.innerText = totalPrice;
+            }
+        //如果全选则更新总价
+        document.getElementById('selectAll').addEventListener('click', function(event) {
+            const checked = event.target.closest('li').querySelector('input[type="checkbox"]').checked;
+            document.querySelectorAll('#checkbox').forEach(cb => cb.checked = checked);
+            updateCartSummary();
+
+        });
+
+        //单项商品选择更新总价
+        document.querySelector('.container').addEventListener('change', function(ev){
+            var checkbox =ev.target.closest('.pro-line input[type=checkbox]')
+            // var pro_line =ev.target.querySelectorAll('.pro-line')
+                if(checkbox){
+                        // 查找同级的 .total-col 元素并获取其文本内容
+                        updateAddPrice();
+
+                }
+
+        })
+
+        function updateAddPrice(){
+            var pro_line=document.querySelectorAll('.pro-line input[type=checkbox]:checked');
+            let totalPrice=0;
+            pro_line.forEach(item=>{
+                var proline=item.closest('.pro-line').querySelector('.total-col');
+                if (proline){
+                    var  price =parseFloat(proline.innerText.substring(0, proline.innerText.length));
+                    totalPrice+=price;
+
+                } else if (item.checked === false) {
+                    document.getElementById('total-price').textContent = `￥` + '0.00';
+                    console.log('总价归零');
+                }
+            })
+            document.getElementById('total-price').innerText = `￥ ${totalPrice.toFixed(2)}`;
+            console.log('添加价格成功');
+
+        }
+
+        //选中所有复选框更新总价
+        function updateCartSummary() {
+            // 检查是否有任意一个复选框被选中
+            const anyChecked = Array.from(document.querySelectorAll('.pro-line input[type="checkbox"]'))
+                .some(checkbox => checkbox.checked);
+            const items = document.querySelectorAll('.pro-line');
+                let itemCount = items.length;
+                let totalPrice = 0;
+
+                if(anyChecked){
+                        items.forEach(item => {
+                            const price = parseFloat(item.querySelector('.total-col').innerText);
+                            if (price === 0 && price == null) {
+                                totalPrice.innerText = '总价:￥' + '0.00' + '元';
+                            }
+                            totalPrice += price;
+                        })
+                    // document.getElementById('total-price').style.display = 'block';
+                    document.getElementById('shopNumber').innerText = `共 ${itemCount} 件商品`;
+                    document.getElementById('total-price').innerText = `￥ ${totalPrice.toFixed(2)}`;
+                    console.log('totalprice='+totalPrice);
+                    console.log('itemcount='+itemCount);
+                }else if(!anyChecked){
+                    document.getElementById('shopNumber').innerText = `共 ${itemCount--} 件商品`;
+                    document.getElementById('total-price').textContent = `￥` + '0.00';
+                    console.log('totalprice='+totalPrice);
+                    console.log('itemcount='+itemCount);
+
+                }
+        }
+
+
+        function handleDeleteItem(row) {
+            const item = {
+                pname: row.querySelector('.phone-name').getAttribute('data-phone-name'),
+                pversion: row.querySelector('.phone-type-color').getAttribute('data-phone-type'),
+                pcolor: row.querySelector('.phone-type-color').getAttribute('data-phone-color')
+            };
+
+            $.ajax({
+                url: '/x-phone/shop/deleteShopInfo',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(item),
+                success: function(data) {
+                    if (data.code==='200') {
+                        const parent = row.parentNode.parentNode;
+                        parent.remove();
+                        location.reload();
+                        updateCartSummary();
+                    } else  if(data.code==='401'){
+                        alert("删除失败");
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error("AJAX Error:", status, error);
+                }
+            });
+        }
+
+        // 删除所有商品
+
+                function deleteAll(phoneList) {
+                    confirm("确定删除所有商品吗？");
+                    $.ajax({
+                        url: '/x-phone/shop/deleteAllShopInfo',
+                        type: 'POST',
+                        success: function(data) {
+                            if (data.code==='200') {
+                                phoneList.forEach(row => {
+                                    row.remove();
+                                })
+                                updateCartSummary();
+                                location.reload(); // 或者清空购物车部分
+
+                            }else if(data.code==='401'){
+                                alert("删除失败");
+                            }
+                        }
+                    })
+
+}
+
+
+
+
+
+
+
+})
+
+
+
+
+
+
+</script>
+</body>
+</html>

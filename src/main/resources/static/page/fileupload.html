@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上传文章</title>
+    <script src="/js/jquery-3.6.0.js" charset="utf-8" type="text/javascript"></script>
+    <link rel="stylesheet" href="/css/publish.css"></link>
+</head>
+<body>
+<div>
+    <header class="header">
+        <div>
+            <span>X-phone</span>
+            <img th:src="@{/images/logo1.jpg}" alt="img">
+        </div>
+        <ul>
+            <li><a>首页</a></li>
+            <li class="menu-item" data-series="vivo系列">
+                <a>vivo系列</a>
+                <div class="content-section" id="content-menu">
+
+                </div>
+            </li>
+            <li><a>系列1</a></li>
+            <li><a>系列2</a></li>
+            <li><a>系列3</a></li>
+            <li><a>系列4</a></li>
+            <li><a>配件</a></li>
+            <li><a>服务</a></li>
+            <li><a>个人中心</a></li>
+        </ul>
+        <div class="nav">
+            <input type="text" placeholder="手机信息" class="seek">
+            <input type="submit" class="btn"></input>
+            <!--搜索显示-->
+            <div id="moseek">
+                <ul></ul>
+            </div>
+        </div>
+
+    </header>
+</div>
+
+<div class="layui-card-body">
+    <form action="/articles/upload"  method="post" enctype="multipart/form-data">
+        <div class="title">
+            <label>标题</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+       <div class="content">
+           <label for="content">内容</label>
+           <textarea id="content" name="content" placeholder="请输入正文" class="layui-textarea" required></textarea>
+       </div>
+
+
+        <div id="inline" style="width: 235px;">
+            <label for="inline">产品系列</label>
+            <input name="categories" class="layui-input" id="categories">
+            <div id="input-category" style="display: none">
+                <ul class="category-list" style="display: none">
+                    <li>vivo系列</li>
+                    <li>oppo系列</li>
+                    <li>华为系列</li>
+                    <li>小米系列</li>
+                </ul>
+            </div>
+        </div>
+        <div class="upload">
+            <label for="thumbnail">图片</label>
+            <input type="file" id="thumbnail" name="thumbnail" accept="image/*" required>
+            &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;
+            <label for="thumbnail1">视频</label>
+            <input type="file" id="thumbnail1" name="thumbnailVideo" accept="video/*" required>
+        </div>
+        <div class="submit">
+            <input type="submit" value="发表">
+        </div>
+
+    </form>
+</div>
+
+
+
+<script>
+
+    document.addEventListener('DOMContentLoaded', function (){
+        document.getElementById('categories').addEventListener('focus', function (){
+            $("#input-category").show();
+            $("#input-category > .category-list").show();
+
+})
+        $("#input-category > .category-list >li").on("click", function (){
+            $("#categories").val($(this).text())
+            $("#input-category").hide();
+        })
+    })
+
+</script>
+
+
+
+
+
+</body>
+</html>

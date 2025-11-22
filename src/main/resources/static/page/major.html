@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>城市导游</title>
+    <link rel="stylesheet" href="/css/major.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <script src="/js/jquery-3.6.0.js"></script>
+    <link rel="stylesheet" href="/lib/layui-v2.5.5/css/layui.css">
+    <script src="/lib/layui-v2.5.5/layui.js" charset="utf-8"></script>
+</head>
+<body>
+    <header class="header" id="navbar">
+         <img th:src="@{/images/logo1.jpg}" alt="img">
+        <div class="logo">X-Phone官网</div>
+        <nav class="nav">
+            <a href="/major">官网首页</a>
+            <a href="/phone/phone">手机系列</a>
+            <a href="#">售后服务</a>
+            <a href="/phone/community/official">官网社区</a>
+            <a href="/index/admin">官网后台</a>
+            <a href="/toLoginPage" id="lo"  >登录/注册</a>
+            <li id="user_info" class="layui-hide">
+                <img id="user-avatar" src="/images/login.jpg" alt="User Avatar" class="layui-nav-img">
+                <span id="user-name"></span>
+                <span class="layui-icon layui-icon-triangle-r layui-anim-rotate" id="toggle-user-menu"></span>
+                <ul class="layui-nav-child user-popup layui-hide">
+                    <li class="layui-icon layui-icon-user">个人中心</li>
+                    <li>我的订单</li>
+                    <li><a href="/myLogout" id="logout">退出登录</a></li>
+                </ul>
+            </li>
+            <a href="/phone/shop/shopping" class="layui-icon fa-shopping-cart">购物车</a>
+        </nav>
+    </header>
+
+    <main class="content">
+        <section class="section1">
+            <h2 class="section-title">热门景点图片</h2>
+            <div class="image-gallery" id="lun">
+                <a href="#"><img src="/images/huawe%20%20Mate%20x5.jpg" alt></a>
+                <a href="#"><img src="/images/红米.jpg" alt></a>
+                <a href="#"><img src="/images/oppok1.jpg" alt></a>
+                <a href="#"><img src="/images/vivo%20icco.png" alt></a>
+                <a href="#"><img src="/images/huawe%20%20Mate%20x5.jpg" alt></a>
+            </div>
+        </section>
+
+        <section class="section2">
+            <img th:src="@{/images/小米.jpg}" alt="img">
+        </section>
+
+        <section class="section3">
+            <img th:src="@{/images/荣耀.jpg}" alt="img">
+        </section>
+
+        <section class="section4">
+            <img th:src="@{/images/vivo.jpg}" alt="img">
+        </section>
+
+        <section class="section5">
+            <img th:src="@{/images/oppo.jpg}" alt="img">
+        </section>
+
+
+    </main>
+
+    <footer class="footer">
+        <p>本网站版权所有，并保留所有权利</p>
+        <p>相关法法规：******</p>
+        <p>网站浏览地址/微信公众号</p>
+    </footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navbar = document.getElementById('navbar');
+            let lastScrollTop = 0;
+
+            window.addEventListener('scroll', function() {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+                // 如果页面滚动了一定距离，则添加 'scrolled' 类
+                if (scrollTop > 50) { // 调整这个值以改变触发点
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop; // For Mobile or negative scrolling
+            });
+        });
+    </script>
+
+
+<script>
+    layui.use(['element','jquery'], function(){
+        var element = layui.element;
+        var jquery= layui.jquery;
+
+        // 使用 fetch API 获取用户名
+        function fetchUsername() {
+            $.ajax({
+                method: 'GET',
+                url: '/api/user/userinfo',
+                dataType: 'json',
+                success: function(data, textStatus, jqXHR) {
+                    // 检查响应类型
+                    if (jqXHR.getResponseHeader('Content-Type').indexOf('text/html') > -1) {
+                        // 如果返回的是HTML，说明发生了重定向
+                        console.error('认证成功后重定向到了登录页面');
+                        // 这里可以处理重定向，例如重新登录或显示错误消息
+                    } else {
+                        // 正常处理数据
+
+                        handleLoginResponse(data);
+                    }
+                },
+                error: function() {
+                    console.error('获取用户信息失败：');
+                }
+
+            })
+        }
+
+        // 处理登录成功的响应
+        function handleLoginResponse(data) {
+            if (data.role[0] === 'ROLE_admin') {
+                alert(data.msg);
+                window.location.href = "/index/admin";
+            } else if (data.role[0] === 'ROLE_common') {
+                updateUIAfterLogin(data);
+                console.log('登录成功', data.msg);
+            } else {
+                console.error('登录失败');
+            }
+        }
+
+
+
+        // 点击箭头图标时切换用户个人列表的显示状态
+        layui.use('element', function(){
+
+            var element = layui.element;
+            //监听图标箭头
+            $('#toggle-user-menu').on('click', function(){
+                var $arrow=$(this)// 将当前的箭头图标包装成 jQuery 对象
+                var $menu=$('.user-popup');
+
+                //切换箭头时候的状态
+                if($arrow.toggleClass('layui-anim-rotate')){
+                    $arrow.removeClass('layui-anim-rotate');
+                }else{
+                    $arrow.addClass('layui-anim-rotate');
+                }
+
+
+                //切换菜单的显示状态
+                $menu.toggleClass('layui-show  layui-hide');
+                // 可选：触发元素模块的更新，以确保样式正确应用
+                element.render('nav'); // 如果需要的话，可以重新渲染导航
+
+            })
+
+
+
+        })
+
+        // 点击页面其他地方时隐藏用户个人列表
+        document.addEventListener('click', function(event) {
+            var target = event.target;
+            var popup = document.querySelector('.user-popup');
+            if (!target.closest('#user_info') && !popup.classList.contains('layui-hide')) {
+                popup.classList.add('layui-hide');
+            }else {
+                popup.classList.remove('layui-hide');
+            }
+        });
+        document.addEventListener('scroll', function(event) {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            var popup = document.querySelector('.user-popup');
+            if(scrollTop>50&&popup.classList.contains('layui-show')){
+                popup.classList.add('layui-hide');
+            }
+
+
+
+        })
+
+
+        // 更新UI以反映登录状态
+        function updateUIAfterLogin(data) {
+            if(data.username!==null){
+                // 隐藏登录/注册标签
+                document.getElementById('lo').classList.add('layui-hide');
+
+                // 显示用户信息标签
+                document.getElementById('user_info').classList.remove('layui-hide');
+                document.getElementById('user_info').classList.add('layui-show');
+
+                // 更新用户名
+                document.getElementById('user-name').innerText =data.username;
+
+                // 重新渲染导航栏以应用样式
+                element.init();
+            }else{
+                console.log("未登录")
+                document.getElementById('lo').classList.remove('layui-hide');
+            }
+
+
+
+
+        }
+
+        // 页面加载时尝试获取当前用户信息
+        window.onload = function() {
+            fetchUsername(); // 调用函数获取用户名
+        };
+    });
+
+
+
+
+
+</script>
+
+
+
+
+
+</body>
+</html>
+

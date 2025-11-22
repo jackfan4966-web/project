@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>x-phone社区</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/lib/layui-v2.5.5/css/layui.css" rel="stylesheet">
+    <script src="/js/jquery-3.6.0.js" charset="utf-8"></script>
+    <link rel="stylesheet" href="/css/officialnet.css">
+</head>
+<body>
+
+<div>
+    <header class="header">
+        <div>
+            <span>X-phone</span>
+            <img th:src="@{/images/logo1.jpg}" alt="img">
+        </div>
+        <ul>
+            <li><a th:href="@{/major}">首页</a></li>
+            <li><a th:href="@{/phone/phone}">vivo系列</a></li>
+            <li><a>系列2</a></li>
+            <li><a>系列3</a></li>
+            <li><a>系列4</a></li>
+            <li><a>配件</a></li>
+            <li><a>服务</a></li>
+            <li><a>个人中心</a></li>
+        </ul>
+        <div class="nav">
+            <input type="text" placeholder="手机信息" class="seek">
+            <input type="submit" class="btn"></input>
+            <!--搜索显示-->
+            <div id="moseek">
+                <ul></ul>
+            </div>
+        </div>
+
+    </header>
+</div>
+
+
+<div class="layui-card layui-panel">
+    <!-- 公告 -->
+    <div class="announcement layui-clear">
+        <i class="layui-icon layui-icon-speaker"></i>
+        欢迎来到x-phone官网社区！请发表您对本系列产品的评论和意见！
+    </div>
+    <div class="layui-card-header">
+        欢迎您！！
+    </div>
+    <div class="layui-card-body">
+        <div class="am-g am-g-fixed blog-fixed index-page">
+            <div class="am-u-md-8 am-u-sm-12">
+                <!-- 文章遍历并展示 -->
+                <div class="article-content" id="articleContent">
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="publish">
+        <div>
+            <button id="btn">发表动态</button>
+        </div>
+    </div>
+
+</div>
+<br><br>
+
+
+
+<script>
+    $(document).ready(function (){
+        var cache={};
+        var $this=$(this);
+       $.ajax({
+           type: 'get',
+           url: '/paging',
+           dataType: 'json',
+           success: function (data){
+            if(data.code === '200') {
+                cache= data.articles;
+                console.log(cache);
+
+
+                showMegamenu($this, data.articles)
+
+
+
+
+            }else if(data.code === '400'){
+                alert('获取失败！')
+            }
+           },
+           error: function (data){
+               alert('获取失败！')
+           }
+       })
+
+        $('#btn').on('click', function (){
+            $.ajax({
+                type: 'get',
+                url: '/upload',
+                dataType: 'text',
+                success: function (data){
+                    if(data === 'OK'){
+                        window.location.href = '/phone/community/publish';
+                    }else if(data === 'NO'){
+                        alert('请先登录！')
+                        window.location.href = '/toLoginPage';
+                    }
+                },
+                error: function (){
+                    alert('发表失败！')
+                }
+})
+
+        })
+
+
+
+
+        function showMegamenu($menuItem, data) {
+            // 构建 megamenu 内容
+
+            if( Array.isArray(data)){
+                var contentHTML =displayArticles(data);
+                $menuItem.find('.article-content').html(contentHTML).slideDown(200);
+
+                console.log(data);
+            }else{
+                var contentHTML = '<p>暂无数据</p>';
+            }
+
+        }
+
+
+        function displayArticles(articles){
+
+
+            var content_article= document.getElementById('articleContent');
+           var fragment = document.createDocumentFragment();
+            // 清空现有内容（如果需要）
+
+            articles.forEach(article => {
+                // 创建一个新的article元素
+                const articleElement = document.createElement('article');
+                articleElement.className = "am-g blog-entry-article";
+                articleElement.style.display = "flex";
+                articleElement.style.alignItems = "flex-start";
+                articleElement.style.marginBottom = "20px";
+
+                // 更新文章作者和分类
+                const authorDiv = document.createElement('div');
+                authorDiv.className = "layui-icon-username";
+                const authorSpan = document.createElement('span');
+                authorSpan.className = "article_name";
+                authorSpan.textContent = article.username || '未知作者';
+                authorDiv.appendChild(authorSpan);
+
+                const spacerSpan = document.createElement('span');
+                spacerSpan.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+                authorDiv.appendChild(spacerSpan);
+
+                const categoriesSpan = document.createElement('span');
+                categoriesSpan.className = "article_categories";
+                categoriesSpan.textContent ='手机系列'+ article.categories; // 假设categories是数组
+                authorDiv.appendChild(categoriesSpan);
+
+                articleElement.appendChild(authorDiv);
+
+                // 更新文章标题
+                const titleDiv = document.createElement('div');
+                const titleLink = document.createElement('a');
+                titleLink.className = "article_id_title";
+                titleLink.style.color = "#0f9ae0";
+                titleLink.style.fontSize = "20px";
+                titleLink.href = '#'; // 设置链接地址
+                titleLink.textContent = article.title || '无题';
+                titleDiv.appendChild(titleLink);
+                articleElement.appendChild(titleDiv);
+
+                // 更新文章摘要
+                const contentDiv = document.createElement('div');
+                contentDiv.className = "blog-entry-text";
+                const contentsDiv = document.createElement('div');
+                contentsDiv.style.fontSize = "16px";
+                contentsDiv.className = "article_contents";
+                contentsDiv.textContent = article.content || '没有摘要';
+                contentDiv.appendChild(contentsDiv);
+                articleElement.appendChild(contentDiv);
+
+                // 更新图片或视频（如果有）
+                const mediaDiv = document.createElement('div');
+                mediaDiv.className = "blog-entry-img";
+                if (article.thumbnail) {
+                    const imgElement = document.createElement('img');
+                    imgElement.className = "blog-thumbnail";
+                    imgElement.alt = "文章缩略图";
+                    imgElement.src = article.thumbnail;
+                    imgElement.style.width = "150px";
+                    imgElement.style.height = "100px";
+                    mediaDiv.appendChild(imgElement);
+                }
+
+                if (article.thumbnailVideo) {
+                    const videoElement = document.createElement('video');
+                    videoElement.className = "article_video";
+                    videoElement.autoplay = true;
+                    videoElement.loop = true;
+                    videoElement.controls = true;
+                    videoElement.src = article.thumbnailVideo;
+                    mediaDiv.appendChild(videoElement);
+                }
+
+                articleElement.appendChild(mediaDiv);
+
+                // 更新发布时间
+                const createDiv = document.createElement('div');
+                createDiv.innerHTML = '&nbsp;&nbsp;&nbsp;&nbsp;';
+                const createSpan = document.createElement('span');
+                createSpan.style.fontSize = "15px";
+                createSpan.className = "article_create";
+                createSpan.textContent = new Date(article.created).toLocaleDateString();
+                createDiv.appendChild(createSpan);
+                articleElement.appendChild(createDiv);
+
+                // 将新的article元素添加到页面的适当位置
+                fragment.appendChild(articleElement);
+
+                // 添加分隔线
+                const hr = document.createElement('hr');
+                fragment.appendChild(hr);
+            });
+            return fragment;
+        }
+
+
+
+
+    })
+</script>
+</body>
+</html>

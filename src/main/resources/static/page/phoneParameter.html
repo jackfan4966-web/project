@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/lib/layui-v2.5.5/css/layui.css}">
+    <script th:src="@{/js/jquery-3.6.0.js}" ></script>
+    <script th:src="@{/lib/layui-v2.5.5/layui.js}" ></script>
+    <link rel="stylesheet" th:href="@{/css/vivoX200Param.css}">
+</head>
+<body>
+<div class="phone-param-container">
+    <div>
+        <header class="header" id="main-header">
+            <div>
+                <span>vivo X200</span>
+                <img th:src="@{/images/logo1.jpg}" alt="img">
+            </div>
+            <ul>
+                <li><a th:href="@{/major}">首页</a></li>
+                <li><a th:href="@{/phone/phone}">vivo系列</a></li>
+                <li><a>系列2</a></li>
+                <li><a>系列3</a></li>
+                <li><a>系列4</a></li>
+                <li><a>配件</a></li>
+                <li><a>服务</a></li>
+                <li><a>个人中心</a></li>
+            </ul>
+            <div class="nav">
+                <input type="text" placeholder="搜索">
+                <button class="btn">搜索</button>
+            </div>
+        </header>
+    </div>
+</div>
+
+<div class="topNavBox" id="navBox">
+    <div class="phoneNameFUN">
+        <div class="tabControl">
+            <a th:href="@{/phone/details}">
+                <div class="detail_nav">概览</div>
+            </a>
+            <a th:href="@{/phone/phoneParam}">
+                <div class="detail_nav">参数</div>
+            </a>
+            <a th:href="@{/phone/bought}">
+                <button class="button">购买</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div  class="param-info">
+    <div class="phone-color">
+        <div class="color-left">手机颜色</div>
+        <div class="phoneImage">
+            <img id="imageItem" th:src="@{/static/images/vivoX200宝石蓝.png}">
+        </div>
+        <div class="colorSelectBox">
+            <div class="color" data-id="j_phoneItem" data-colorname="宝石蓝" data-index="1">
+                <div style="background-color:#1F3382">
+                </div>
+                <span>宝石蓝</span>
+            </div>
+            <div class="color" data-id="j_phoneItem" data-colorname="钛色" data-index="2">
+                <div style="background-color:#BDB9B6"></div>
+                <span>钛色</span>
+            </div>
+            <div class="color" data-id="j_phoneItem" data-colorname="白月光" data-index="3">
+                <div style="background-color:#F7F7F7 "></div>
+                <span>白月光</span>
+            </div>
+            <div class="color" data-id="j_phoneItem" data-colorname="晨夜黑" data-index="4">
+                <div style="background-color:#000000"></div>
+                <span>晨夜黑</span>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="phone-price">
+        <div>手机价格:</div>
+        <div class="price">
+            "vivo X200（12GB+256GB）：4299.00元"
+            <br>
+            "vivo X200（12GB+512GB）：4699.00元"
+            <br>
+            "vivo X200（16GB+512GB）：4999.00元"
+            <br>
+            "vivo X200（16GB+1TB）：5499.00元"
+        </div>
+    </div>
+    <div class="phone-protime">
+        <div class="leftBox">上市时间</div>
+        <div class="rightBox">2021年10月</div>
+    </div>
+    <div class="phone-cpu">
+        <div class="leftBox">处理器</div>
+        <div class="rightBox">天玑 9400</div>
+    </div>
+    <div class="phone-battery">
+        <div class="leftBox">电池</div>
+        <div class="rightBox">锂离子电池+5800mAh容量</div>
+    </div>
+    <div class="phone-memory">
+        <div class="leftBox">内存</div>
+        <div class="rightBox">
+            "12GB+256GB"
+            <br>
+            "12GB+512GB"
+            <br>
+            "16GB+512GB"
+            <br>
+            "16GB+1TB"
+        </div>
+    </div>
+    <div class="phone-resolution">
+        <div class="leftBox">分辨率</div>
+        <div class="rightBox">2800*1260</div>
+    </div>
+</div>
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const imageItem = document.getElementById('imageItem');
+        const colors = document.querySelectorAll('.color');
+
+        // 图像映射对象，存储每种颜色对应的图像 URL
+        const imageMap = {
+            '宝石蓝': '/static/images/vivoX200宝石蓝.png',
+            '钛色': '/static/images/vivoX200钛色.png',
+            '白月光': '/static/images/vivoX200白月光.png',
+            '晨夜黑': '/static/images/vivoX200晨夜黑.png'
+        };
+
+        colors.forEach(color => {
+            color.addEventListener('click', function() {
+                const colorName = this.getAttribute('data-colorname');
+                if (imageMap[colorName]) {
+                    imageItem.src = imageMap[colorName];
+                }
+            });
+        });
+    });
+
+</script>
+</body>
+</html>

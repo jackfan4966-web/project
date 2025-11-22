@@ -1,0 +1,405 @@
+html{
+    height:100%;
+}
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+    height: 100%;
+}
+
+/* Ã¥Â¯Â¼Ã¨Ë†ÂªÃ¦Â ÂÃ¦Â Â·Ã¥Â¼Â */
+.header {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: transparent; /* Ã¥Ë†ÂÃ¥Â§â€¹Ã©â‚¬ÂÃ¦ËœÅ½Ã¨Æ’Å’Ã¦â„¢Â¯ */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    margin-top:0px;
+    width: 100%;
+    z-index: 1000;
+}
+.header  img{
+    width: 40px;
+    height: 40px;
+}
+.logo {
+    font-size: 24px;
+    color: #ff6700;
+    margin-right:auto;
+}
+
+.header ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    text-align:center;
+}
+
+.header li{
+
+    display: inline-block;
+    margin: 0 10px;
+}
+
+.header a {
+    color: black;
+    text-decoration: none;
+    transition: color 0.3s;
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.8);
+
+}
+
+.header a:hover {
+    color: #ff6700;
+}
+
+
+
+
+.header input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.header .btn {
+    width:60px;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.header .btn:hover {
+    background-color: #0056b3;
+}
+
+/* Ã¦Â»Å¡Ã¥Å Â¨Ã¥ÂÅ½Ã§Å¡â€žÃ¦Â Â·Ã¥Â¼Â */
+.scrolled {
+    background-color: rgba(0,0,0,0.8); /* Ã¥ÂËœÃ¦â€ºÂ´Ã¤Â¸ÂºÃ§â„¢Â½Ã¨â€°Â²Ã¨Æ’Å’Ã¦â„¢Â¯ */
+    color:#fff;
+}
+
+.scrolled .nav a {
+    color: #fff;  /* Ã¥ÂËœÃ¦â€ºÂ´Ã¦â€“â€¡Ã¦Å“Â¬Ã©Â¢Å“Ã¨â€°Â² */
+}
+
+.content-section {
+    display: none; /* é»˜è®¤éšè— */
+    position: absolute; /* ç›¸å¯¹äºŽ .menu-item å®šä½ */
+    top: 100%; /* ç´§æŽ¥åœ¨ç³»åˆ—æ ‡ç­¾ä¸‹æ–¹ */
+    left: 0;
+    right: 0;
+    padding: 10px;
+    background-color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000; /* ç¡®ä¿è¦†ç›–å…¶ä»–å†…å®¹ */
+    text-align: center;
+    transition: all 0.3s ease; /* å¹³æ»‘è¿‡æ¸¡ */
+}
+
+.content-section ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+}
+
+.header .series-ul{
+    display: inline-block;
+    justify-content:center;
+    align-content:center;
+}
+.header .series-ul .series-li{
+    font-family:"Ã©Å¡Â¶Ã¤Â¹Â¦";
+    font-size:16px;
+}
+.series-li img{
+    width:70px;
+    height:70px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top:15px;
+}
+
+.nav{
+    display:inline-block;
+    align-content:center;
+    position:relative;
+    right: 60px;
+}
+.nav input{
+    width:165px;
+    height:20px;
+}
+.nav .btn{
+    height:30px;
+    line-height:1px;
+    background-color:#007bff; /* ÃƒÂ¥Ã‹â€ Ã‚ÂÃƒÂ¥Ã‚Â§Ã¢â‚¬Â¹ÃƒÂ©Ã¢â€šÂ¬Ã‚ÂÃƒÂ¦Ã‹Å“Ã…Â½ÃƒÂ¨Ã†â€™Ã…â€™ÃƒÂ¦Ã¢â€žÂ¢Ã‚Â¯ */
+    border:none;
+}
+.nav .btn:hover{
+    color: #ff6700;
+}
+
+#moseek{
+    width: 190px;
+    position:fixed;
+    right:100px;
+    top:60px;
+    background-color: #fff;
+    border-radius:5px;
+    display: none;
+}
+#moseek>ul{
+    background-color: rgb(255,255,255,0);
+    width: 100%;
+    display:block;
+
+}
+#moseek>ul>li{
+    font-family:"宋体";
+    font-size:18px;
+    display:flex;
+    justify-content:center;
+    text-align:center;
+    flex-direction:column;
+    color: #333;
+}
+#moseek li:hover{
+    color: #ff6700;
+}
+.footer{
+    position:relative;
+    top:500px;
+}
+
+
+
+.image-top {
+    position:relative;
+    top:80px;
+    background-color: #fff;
+
+}
+.image-top img{
+    width:100%;
+    height:520px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+
+}
+
+
+/* è®¾ç½®æ•´ä½“æ ·å¼ */
+#phoneList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 10px;
+    justify-content:space-between;
+}
+
+.list-ul {
+    position:relative;
+    top:150px;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    width:800px; /* è®©æ¯ä¸ªulå æ®è¿‘ä¼¼ä¸€åŠçš„å®½åº¦ */
+    max-width: 300px; /* æœ€å¤§å®½åº¦ä¸º300px */
+    flex-grow: 1; /* å…è®¸ulæ ¹æ®éœ€è¦æ‰©å±• */
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+
+
+.list-li {
+    padding: 15px;
+    text-align: center;
+}
+
+.list-img {
+    width: 200px;
+    height: auto;
+    margin-bottom: 10px;
+}
+.list-img:hover{
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    transform: scale(1.1); /* Slide effect */
+
+}
+
+.list-span {
+    font-size: 1.2em;
+    font-weight: bold;
+    display: block;
+
+}
+
+.list-i {
+    color: #666;
+    display: block;
+}
+
+.list-p {
+    color: #999;
+    font-size: 0.9em;
+    display: block;
+}
+
+.list-div {
+    margin-top: 15px;
+}
+
+.list-a, .list-a2 {
+    display: inline-block;
+    padding: 8px 16px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.list-a {
+    background-color: #fff;
+    font-family: "宋体", serif;
+    color: #666;
+}
+
+.list-a:hover {
+    color:#ff6700;;
+}
+
+.list-a2 {
+    background-color: #fff;
+    font-family: "宋体", serif;/*//告诉浏览器首先尝试使用“宋体”字体来渲染文本。如果用户的系统中没有安装“宋体”，则会回退到任何可用的衬线字体（serif）*/
+    color: #666;
+}
+
+.list-a2:hover {
+    color:#ff6700;;
+}
+
+.footer {
+    background-color: #0C0C0C;
+}
+.footer p{
+    color: #fff;
+}
+
+
+
+
+/*模态框*/
+
+/*æ¨¡æ€æ¡†*/
+.modal-box {
+    /*ç»é¡¶å®šä½ ç›¸å¯¹äºŽå½“å‰æµè§ˆå™¨*/
+    position: fixed;
+    width: 20rem;
+    /*è®¾ç½®ä¸ºç™½è‰²èƒŒæ™¯  å‰æœŸå¯ä»¥è®¾ç½®ä¸ºå…¶ä»–é¢œè‰²  æ–¹ä¾¿è§‚çœ‹*/
+    background-color: white;
+    top: -20px;
+    left: 450px;;
+    margin-top: 8rem;
+    height:28rem;
+    border-radius: 7px;
+    /*è§£å†³é«˜åº¦å¡Œé™·çš„é—®é¢˜*/
+    overflow: hidden;
+    /*z-index å±žæ€§è®¾ç½®å…ƒç´ çš„å †å é¡ºåºã€‚æ‹¥æœ‰æ›´é«˜å †å é¡ºåºçš„å…ƒç´ æ€»æ˜¯ä¼šå¤„äºŽå †å é¡ºåºè¾ƒä½Žçš„å…ƒç´ çš„å‰é¢*/
+    /*æ¯”å¦‚åœ¨fixedå®šä½ä¸­ï¼Œz-index100å¤§å°çš„ä¼šè¦†ç›–åœ¨50å¤§å°çš„ä¸Šé¢*/
+    z-index: 111;
+    transition: all 0.5s ease;
+    visibility: hidden;
+    /*ç”¨displayçš„è¯æ²¡æœ‰ç‰©ç†å®½é«˜  ä¾¿äºŽjsæŽ§åˆ¶*/
+    /*visibility: hidden;å…ˆä¸è¦åŠ   å¦åˆ™æµè§ˆå™¨ä¸ä¼šæ˜¾ç¤ºå‡ºæ¥ï¼Œ*/
+    /*visibility: hidden;*/
+}
+
+
+/*å°çš„æ¨¡æ€æ¡†*/
+.modal-min {
+    width: 15rem;
+}
+
+/*å¤§çš„æ¨¡æ€æ¡†*/
+.modal-max {
+    width: 40rem;
+}
+/*æ¨¡æ€æ¡†é¡¶éƒ¨*/
+.modal-box-top {
+    /*ç›¸å¯¹äºŽä¹‹å‰è‡ªå·±çš„ä½ç½®å®šä½ï¼Œè¿™ä¸ªè®¾ç½®ä¸ä¼šå½±å“å…ƒç´ çš„ä½ç½®ï¼Œä¼šå½±å“å­å…ƒç´ ä½¿ç”¨absoluteå®šä½ å…ˆä¸ç®¡*/
+    position: relative;
+    /*å®½åº¦éšçˆ¶div*/
+    width: 100%;
+    height: 2rem;
+    /*è¾¹æ¡†çº¿æ”¾åœ¨ä¸‹é¢*/
+    border-bottom: 1px solid #cccccc;
+    padding: 0.5rem;
+    /*ä½¿ç”¨æ­¤å±žæ€§åŽ å…ƒç´ å®½é«˜å›ºå®šï¼Œè¾¹è·å¤§å°ä¼šä»ŽåŽŸå¤§å°ä¸­å‡åŽ»ï¼Œä¹Ÿå°±æ˜¯è®¾ç½®è¾¹è·åŽå…ƒç´ å®½é«˜ä¸è¡¨*/
+    box-sizing: border-box;
+    overflow: hidden;
+}
+/*å…³é—­æŒ‰é’®*/
+.modal-close {
+    /*ç»å¯¹å®šä½ï¼Œç›¸å¯¹äºŽ static å®šä½ä»¥å¤–çš„ç¬¬ä¸€ä¸ªçˆ¶å…ƒç´ è¿›è¡Œå®šä½*/
+    position: absolute;
+    /*å®šä½åœ¨é¡¶éƒ¨çš„å³ä¾§*/
+    top: 0;
+    right: 0;
+    height: 2.0rem;
+    width: 2.0rem;
+    font-size: 1.5rem;
+    background-color: white;
+    color: #333;
+    border:none;
+    /*outline: none;*/
+}
+.modal-close:hover{
+
+    color:#ff6700;
+    background-color:#DDDDDD;
+    transform:scale(1.1);
+}
+/*æ¨¡æ€æ¡†ä¸»ä½“*/
+.modal-box-content {
+    display:flex;
+    justify-content:space-around;
+    text-align:center;
+    position:relative;
+    bottom:-10px;
+    width: 20rem;
+    height: 25rem;
+    padding: 0.5rem;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+.modal-box-content .list-ul{
+    display:flex;
+    height:380px;
+    justify-content:space-around;
+    top:0px
+}
+.modal-box-content .list-ul .list-li{
+
+    width:100%;
+    height:360px;
+}

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8" Encoding="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1,shrink-to-fit=no">
+    <title>x-Phone系列</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/lib/layui-v2.5.5/css/layui.css}">
+    <script th:src="@{/js/jquery-3.6.0.js}" ></script>
+    <script th:src="@{/lib/layui-v2.5.5/layui.js}" ></script>
+    <link rel="stylesheet" th:href="@{/css/phoneSeries.css}"></link>
+</head>
+<body>
+<div>
+    <div>
+        <header class="header">
+            <div>
+                <span>X-phone</span>
+                <img th:src="@{/images/logo1.jpg}" alt="img">
+            </div>
+            <ul>
+                <li><a th:href="@{/major}">首页</a></li>
+                <li class="menu-item" data-series="vivo系列">
+                    <a>vivo系列</a>
+                    <div class="content-section" id="content-menu">
+
+                    </div>
+                </li>
+                <li><a>系列1</a></li>
+                <li><a>系列2</a></li>
+                <li><a>系列3</a></li>
+                <li><a>系列4</a></li>
+                <li><a>配件</a></li>
+                <li><a>服务</a></li>
+                <li><a>个人中心</a></li>
+            </ul>
+            <div class="nav">
+                <input type="text" placeholder="手机信息" class="seek">
+                <input type="submit" class="btn"></input>
+                <!--搜索显示-->
+                <div id="moseek">
+                    <ul></ul>
+                </div>
+            </div>
+
+        </header>
+    </div>
+
+
+    <main>
+        <div class="image-top">
+            <a th:href="@{#}"><img th:src="@{/phoneimages/vivoX200center.jpg}" th:alt="img"></a>
+        </div>
+
+        <div class="phone-list" id="phoneList">
+
+        </div>
+
+    </main>
+
+    <div class="footer">
+
+        <footer>
+            <p>X-Phone > vivo系列</p>
+            <ul>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+                <li></li>
+            </ul>
+            <div>
+                <h3></h3>
+                <h3></h3>
+                <h3></h3>
+                <h3></h3>
+                <h3></h3>
+            </div>
+
+
+
+
+            <div>
+                <p></p>
+                <p></p>
+            </div>
+
+
+        </footer>
+
+    </div>
+
+</div>
+<!--添加模态框-->
+<div class="modal-box">
+    <div class="modal-box-top">
+        <button  id="mo-close" class="modal-close">&times;
+        </button>
+    </div>
+    <div class="modal-box-content">
+
+
+    </div>
+
+</div>
+
+
+<script>
+    $(document).ready(function() {
+        var cache = {};//用于缓存已经加载的数据
+        var timeout;//用于防抖
+        $('.menu-item').hover(
+            function() {
+                var $this = $(this);// 这里的 this 指向 document 对象
+                var pcategory = $this.attr('data-series');
+                if(cache[pcategory]){
+                    showMegamenu($this, cache[pcategory]);
+                    return;
+                }
+
+                // 发起 AJAX 请求获取数据
+                $.ajax({
+                    url: `/x-phone/series/${pcategory}`,
+                    method: 'GET',
+                    dataType: 'json',
+                    success: function(data) {
+                        console.log(data);
+                        // 缓存数据
+                        //如果数据已经缓存在缓存中，直接显示
+                            cache[pcategory] = data;
+                            // 显示 megamenu 内容
+                            showMegamenu($this, data);
+
+
+                    },
+                    error: function() {
+                        console.log('请求失败');
+                    }
+                });
+            },
+            function() {
+                // 设置一个短暂的延迟，防止鼠标快速移动到图片上时隐藏图片
+                timeout = setTimeout(function() {
+                    hideMegamenu($(this));
+                }.bind(this), 200); // 300 毫秒延迟
+            }
+        );
+
+        //防止鼠标移动到有图片上时，隐藏图片
+        // 防止鼠标移动到图片上时隐藏图片
+        $('.menu-item').on('mouseenter', '.content-section', function(e) {
+            clearTimeout(timeout); // 清除定时器
+        }).on('mouseleave', '.content-section', function(e) {
+            hideMegamenu($(this).closest('.content-section'));
+        });
+        function hideMegamenu($menuItem) {
+            $menuItem.find('.content-section').stop(true, true).slideUp(200);
+        }
+
+        function showMegamenu($menuItem, data) {
+            // 构建 megamenu 内容
+
+            if( Array.isArray(data)){
+              var contentHTML =buildMegamenuContent(data);
+           $menuItem.find('.content-section').html(contentHTML).slideDown(200);
+
+            console.log(data);
+            }else{
+                var contentHTML = '<p>暂无数据</p>';
+            }
+
+        }
+
+        function buildMegamenuContent(data) {
+            // 根据返回的数据构建 HTML 内容
+            var fragment=document.createDocumentFragment();
+            data.forEach(function (item) {
+                const seriesUl = document.createElement('ul');
+                seriesUl.className = 'series-ul';
+                const seriesLi = document.createElement('li');
+                seriesLi.className = 'series-li';
+                const img = document.createElement('img');
+                img.src = item.img;
+                img.className = 'series-img';
+                const link = document.createElement('a');
+                link.className = 'series-a';
+                link.href = `/phone/series/${encodeURIComponent(item.url)}`;
+                link.textContent = item.sname;
+                link.className = 'series-link';
+                seriesLi.appendChild(link);
+                seriesLi.appendChild(img)
+                seriesUl.appendChild(seriesLi);
+                fragment.appendChild(seriesUl);
+
+            });
+            return fragment;
+
+
+        }
+    });
+</script>
+
+
+<script>
+    $(document).ready(function(){
+        $.ajax({
+            url:'/x-phone/series/list',
+            method: 'GET',
+            dataType: 'json',
+            success:function(data){
+                if(Array.isArray(data)){
+                    buildMegamenuContent(data)
+                }
+            }
+
+
+        })
+
+       function buildMegamenuContent(data) {
+           //创建一个映射，用于存储不同是手机的详情和购买链接
+           phoneLinks = {
+               'vivoV74': {
+                   details: '/phone/series/ViV74',
+                   'buy': '/phone/buy/ViV74'
+               },
+               'vivoX200': {
+                   details: '/phone/series/ViX200',
+                   buy: '/phone/bought'
+               },
+               // 'vivoX100': {
+               //     details: '/phone/series/ViX100',
+               //     buy: '/phone/buy/ViX100'
+               // },
+               // 'vivoY29': {
+               //     details: '/phone/series/ViY29',
+               //     buy: '/phone/buy/ViY29'
+               // }
+
+           }
+
+
+           const phonelist = document.getElementById('phoneList');
+           data.forEach(function (item) {
+               const ul = document.createElement('ul');
+               ul.className = 'list-ul';
+               const li = document.createElement('li');
+               li.className = 'list-li';
+               // 创建一个a标签用于包裹img，使其可点击跳转
+               const a3 = document.createElement('a');
+               // a.href = item.detailsUrl || '#';  // 设置默认链接或使用提供的链接
+               a3.className = 'list-a-img';       // 可选：为a标签添加样式类
+               const img = document.createElement('img');
+               img.src = item.img;
+               img.alt ='未发现'+'${item.sname}'+'img';//用于指定图像的替代文本
+               img.className = 'list-img';
+               a3.appendChild(img)
+               const span = document.createElement('span');
+               span.textContent = item.sname + ' ';
+               span.className = 'list-span';
+               const i = document.createElement('i');
+               i.className = 'list-i';
+               i.textContent = '库存:'+item.storage+'部';
+               const p = document.createElement('p');
+               p.textContent = item.color + '|' + item.cpu;
+               li.appendChild(a3);
+               li.appendChild(span);
+               li.appendChild(document.createElement('br'));
+               li.appendChild(i);
+               li.appendChild(document.createElement('br'));
+               li.appendChild(p);
+               const div = document.createElement('div');
+               div.className = 'list-div';
+               const a = document.createElement('a');
+               a.innerText = '详情' + ' ';
+               a.className = 'list-a';
+               const a2 = document.createElement('a');
+               a2.innerText = '购买';
+               a2.className = 'list-a2';
+               if (phoneLinks[item.sname]) {
+                   a.href = phoneLinks[item.sname].details;
+                   a3.href= phoneLinks[item.sname].details;
+                   a2.href = phoneLinks[item.sname].buy;
+               } else {
+                   a.href = '#';
+                   a2.href = '#';
+                   a3.href = '#';
+                   console.warn('未找到' + item.sname + '的详情和购买链接')
+               }
+
+               div.appendChild(a)
+               div.appendChild(a2);
+               li.appendChild(div);
+               ul.appendChild(li);
+               phonelist.appendChild(ul);
+           });
+
+       }
+    })
+
+
+
+    //搜索功能
+    $(".btn").click(function(){
+        var seek_result=$(".seek").val();
+        $("#moseek").addClass("hidden");
+        if(seek_result!=''){
+            $.ajax({
+                type:"GET",
+                url:"/phone/phone/phoneInfoByName",
+                async:true,
+                data:{
+                    "sname":seek_result
+                },
+                dataType:"json",
+                success:function(data){
+                    if(data.code==='200'){
+                       if(Array.isArray(data.data)){
+                           disPlay(data.data);
+                       }
+
+                    }else{
+                        alert("暂时没有该手机的信息")
+                    }
+                }
+            });
+        }
+    })
+
+
+    //可以尝试做一个模糊查询
+    $('.seek').bind('input propertychange', function(){
+        //获取输入的内容
+        var sr=$(".seek").val();
+        //方式ajax
+            $.ajax({
+                type:"GET",
+                url:"/phone/phone/phoneName",
+                async:true,
+                data:{"sname":sr},
+                success:function(data){
+                    if(data.code==='200'){
+                        //查到类似的
+                        if(sr!==''){
+                        disPlaySearch(data.data);
+                        }else{
+                            $("#moseek").hide();
+                        }
+                    }
+                }
+            });
+
+    });
+
+
+   function disPlay(data){
+       var  modalContent=document.querySelector('.modal-box-content');
+       if(modalContent.innerText!==''){
+           modalContent.innerHTML='';
+       }
+       var fragment=document.createDocumentFragment();
+       data.forEach(function(item){
+           const ul = document.createElement('ul');
+           ul.className = 'list-ul';
+           const li = document.createElement('li');
+           li.className = 'list-li';
+           // 创建一个a标签用于包裹img，使其可点击跳转
+           const a3 = document.createElement('a');
+           // a.href = item.detailsUrl || '#';  // 设置默认链接或使用提供的链接
+           a3.className = 'list-a-img';       // 可选：为a标签添加样式类
+           const img = document.createElement('img');
+           img.src = item.img;
+           img.alt ='未发现'+'${item.sname}'+'img';//用于指定图像的替代文本
+           img.className = 'list-img';
+           a3.appendChild(img)
+           const span = document.createElement('span');
+           span.textContent = item.sname + ' ';
+           span.className = 'list-span';
+           const i = document.createElement('i');
+           i.className = 'list-i';
+           i.textContent = '库存:'+item.storage+'部';
+           const p = document.createElement('p');
+           p.textContent = item.color + '|' + item.cpu;
+           li.appendChild(a3);
+           li.appendChild(span);
+           li.appendChild(document.createElement('br'));
+           li.appendChild(i);
+           li.appendChild(document.createElement('br'));
+           li.appendChild(p);
+           const div = document.createElement('div');
+           div.className = 'list-div';
+           const a = document.createElement('a');
+           a.innerText = '详情' + ' ';
+           a.className = 'list-a';
+           const a2 = document.createElement('a');
+           a2.innerText = '购买';
+           a2.className = 'list-a2';
+           if (phoneLinks[item.sname]) {
+               a.href = phoneLinks[item.sname].details;
+               a3.href= phoneLinks[item.sname].details;
+               a2.href = phoneLinks[item.sname].buy;
+           } else {
+               a.href = '#';
+               a2.href = '#';
+               a3.href = '#';
+               console.warn('未找到' + item.sname + '的详情和购买链接')
+           }
+           div.appendChild(a)
+           div.appendChild(a2);
+           li.appendChild(div);
+           ul.appendChild(li);
+           fragment.appendChild(ul);
+       })
+       modalContent.appendChild(fragment);
+       modalOpen();
+
+    }
+
+    //显示收缩内容
+    function disPlaySearch(data){
+       $("#moseek").show();
+        $("#moseek > ul").empty();//清空之前的
+        $.each(data,function(i,item){
+                $("#moseek > ul").append("<li>"+item+"</li>")
+            })
+        //为添加的li绑定事件
+        $("#moseek>ul>li").on("click",function(){
+            $(".seek").val($(this).text());//将点击的内容填入里面
+        })
+        $('.btn').on("click",function(){
+            $("#moseek").hide();
+        })
+
+    }
+
+    function modalOpen() {
+        //获取模态框
+        let modal = document.getElementsByClassName("modal-box")[0];
+        //获取当前浏览器的宽高
+        let width = window.innerWidth;
+        let height = window.innerHeight;
+        //获取模态图狂赌
+        let modalWidth = modal.offsetWidth;
+        //模态框距离浏览器右侧的距离就是（浏览器宽度-模态框宽）/ 2.0
+        modal.style.left = ((width - modalWidth) / 2.0).toString();
+        //设置为可见
+        modal.style.visibility = "visible";
+    }
+
+    //模态框关闭
+    $("#mo-close").on("click", function (){
+        //获取模态框
+        let modal = document.querySelector(".modal-box");
+        let content=document.querySelector(".modal-box-content");
+        if(content.innerText!==''){
+            content.innerHTML='';
+        }
+        //设置为不可见
+        modal.style.visibility = "hidden";
+    })
+
+</script>
+
+
+
+</body>
+</html>

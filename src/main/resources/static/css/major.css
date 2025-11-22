@@ -1,0 +1,240 @@
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+}
+
+/* 导航栏样式 */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: transparent; /* 初始透明背景 */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    margin-top:-60px;
+    width: 100%;
+    z-index: 1000;
+}
+.header  img{
+    width: 40px;
+    height: 40px;
+}
+.logo {
+    font-size: 24px;
+    color: #ff6700;
+    margin-right:auto;
+}
+
+.nav {
+    display: flex;
+    gap: 80px;
+    position:relative;
+    right:50px;
+    align-items: center; /* 水平居中 */
+}
+
+.nav a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.8);
+
+}
+.nav span{
+    color:#fff;
+    font-size:16px;
+    transition: color 0.3s;
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.8);
+}
+
+.nav a:hover {
+    color: #ff6700;
+}
+
+
+/* 滚动后的样式 */
+.scrolled {
+    background-color: rgba(0,0,0,0.8); /* 变更为白色背景 */
+    color:#fff;
+}
+
+.scrolled .nav a {
+    color: #fff;  /* 变更文本颜色 */
+}
+
+/* 定义默认状态下的箭头*/
+/*箭头过度时候的状态*/
+/*定义旋转动画*/
+#toggle-user-menu{
+    animation: rotate 0.3s ease forwards;
+}
+
+@keyframes rotate {
+    from {transform: rotate(0deg);}
+    to {transform: rotate(90deg);}
+}
+
+
+/*当.rotate 类添加到箭头是应用旋转*/
+.layui-nav-child{
+    border-radius: 10px;
+    position: absolute;
+    right:auto ;
+    top: 66px;
+    min-width: 15%;
+}
+/*隐藏和显示菜单的样式*/
+.user-popup{
+    display: flex;
+    list-style-type: none;/*ç§»é™¤åˆ—è¡¨é¡¹å‰çš„é»˜è®¤ç¬¦å·ï¼ˆå¦‚åœ†ç‚¹ã€æ•°å­—ç­‰ï¼‰ã€‚*/
+    padding: 0;
+    margin: 0;
+    background-color: #fff;
+    border: 1px solid #E6E6E6;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);/*ä½œç”¨ï¼šä¸ºåˆ—è¡¨æ·»åŠ é˜´å½±æ•ˆæžœï¼Œæ¨¡æ‹Ÿè½»å¾®çš„ä¸‰ç»´æ„Ÿã€‚*/
+    max-height:600px;
+    width:120px;
+    overflow: hidden;/*ä½œç”¨ï¼šå½“å†…å®¹è¶…å‡ºå®¹å™¨çš„å°ºå¯¸æ—¶ï¼Œéšè—æº¢å‡ºçš„éƒ¨åˆ†*/
+    transition: max-height 0.3s ease-out;
+}
+.user-popup.show {
+    max-height: 500px; /* è®¾ç½®ä¸€ä¸ªè¶³å¤Ÿå¤§çš„å€¼ä»¥é€‚åº”æ‰€æœ‰å†…å®¹ */
+}
+
+.user-popup li{
+    font-size:15px;
+    color: #0C0C0C;
+}
+li #logout{
+    overflow:visible;
+    color: #0C0C0C;
+}
+#logout:hover{
+    color: #ff6700;
+}
+.user-popup li:hover{
+    color: #ff6700;
+}
+
+
+/* 内容区域样式 */
+.content {
+    margin-top: 60px; /* 确保内容不被固定导航栏遮挡 */
+    padding: 20px;
+    width:100%;
+    height:100%;
+    text-align:center;
+
+}
+img:hover{
+    transition: transform 0.5s ease, opacity 0.5s ease;
+    transform: scale(1.1); /* Slide effect */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Highlight effect */
+    opacity: 1;
+}
+
+section {
+    margin-bottom: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    margin-right:0;
+    margin-left:0;
+}
+.section1 {
+    width: 4800px;
+    height: 555px;
+    /*    è½®æ’­å›¾å±…ä¸­*/
+    margin: 1rem auto;
+    /*    éšè—æ›¹å¤„å®¹å™¨çš„å†…å®¹*/
+    position: relative;
+    margin-top:-180px;
+}
+.section1 #lun{
+    width:auto;
+    height: 500px;
+    overflow:hidden;
+    position: relative;
+
+    /*    å¼€å¯å¼¹æ€§ç›’å­ï¼Œè®©å›¾ç‰‡æ¨ªå‘æŽ’åˆ—*/
+    display: flex;
+    animation: run 15s linear infinite;
+
+}
+
+.section1 #lun img{
+    width: 1200px;
+    height: 555px;
+}
+
+@keyframes run {
+    5%{margin-left:0;}
+    20%{margin-left: 0}
+    25%{margin-left:-1200px;}
+    45%{margin-left:-1200px;}
+    50%{margin-left:-2400px;}
+    65%{margin-left: -2400px}
+    70%{margin-left:-3600px;}
+    85%{margin-left:-3600px;}
+    95%{margin-left:-4800px;}
+    100%{margin-left:-4800px;}
+}
+.section2{
+    margin-top:10px;
+    margin-bottom:10px;
+
+}
+.section2 img{
+
+    background-color: transparent; /* 初始透明背景 */
+    width:600px;
+    height:555px;
+}
+.section3{
+    margin-bottom:10px;
+}
+
+.section3 img{
+    width:600px;
+    height:555px;
+
+}
+
+.section4{
+    margin-bottom:10px;
+}
+.section4 img{
+    width:600px;
+    height:555px;
+
+}
+
+
+.section5{
+    margin-bottom:50px;
+}
+
+.section5 img{
+    width:600px;
+    height:555px;
+
+}
+
+
+
+/* ç‰ˆæƒä¿¡æ¯æ ·å¼ */
+.footer {
+    text-align: center;
+    color: #999;
+    font-size: 10px;
+    padding:20px;
+    background-color: rgba(0,0,0,0.8); /* 变更为白色背景 */
+    border-top: 1px solid #ddd;
+    margin-top: 80px;
+    height:80px;
+}

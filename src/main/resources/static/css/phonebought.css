@@ -1,0 +1,329 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.html{
+    height: 100%;
+}
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    height: 100%;
+}
+
+.header {
+    background-color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: top 0.3s ease, opacity 0.3s ease;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    top: 0;
+}
+
+/* 当需要隐藏 header 时应用此样式 */
+.header.hidden {
+    top: -70px; /* 根据 header 的高度调整 */
+    opacity: 0;
+}
+
+.header > div:first-child {
+    display: flex;
+    align-items: center;
+}
+
+.header span {
+    font-size: 24px;
+    color: #333;
+    width:80px;
+    margin-right: 0px;
+
+}
+
+.header img {
+    margin-right: 10px;
+    height: 50px;
+    vertical-align: middle;
+}
+
+.header ul{
+    list-style-type: none;
+    display:inline-block;
+    margin: 0;
+    padding: 0;
+    display:flex;
+    text-align:center;
+    justify-content:space-around;
+}
+
+.header li{
+
+    display: inline;
+    margin: 0 10px;
+}
+
+.header a {
+    color: black;
+    text-decoration: none;
+    transition: color 0.3s;
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.8);
+}
+
+.header a:hover {
+    color: #ff6700;
+}
+
+.header .nav {
+    margin-left: 0px;
+    display: flex;
+    gap: 10px;
+}
+
+.header input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.header .btn {
+    width:60px;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.header .btn:hover {
+    background-color: #0056b3;
+}
+
+/* Ã¦Â»Å¡Ã¥Å Â¨Ã¥ÂÅ½Ã§Å¡â€žÃ¦Â Â·Ã¥Â¼Â */
+.scrolled {
+    background-color: rgba(0,0,0,0.8); /* Ã¥ÂËœÃ¦â€ºÂ´Ã¤Â¸ÂºÃ§â„¢Â½Ã¨â€°Â²Ã¨Æ’Å’Ã¦â„¢Â¯ */
+    color:#fff;
+}
+
+.scrolled .nav a {
+    color: #fff;  /* Ã¥ÂËœÃ¦â€ºÂ´Ã¦â€“â€¡Ã¦Å“Â¬Ã©Â¢Å“Ã¨â€°Â² */
+}
+
+
+.menu-item .content-section {
+    display: none;
+    position: absolute;
+    top: 10px;
+    left: 0;
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    width: 200px;
+    padding: 10px;
+}
+
+.menu-item:hover .content-section {
+    display: block;
+}
+
+
+
+/* Ã¦Â»Å¡Ã¥Å Â¨Ã¥ÂÅ½Ã§Å¡â€žÃ¦Â Â·Ã¥Â¼Â */
+.topNavBox{
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: top 0.3s ease, opacity 0.3s ease;
+    cursor:pointer;
+    height:40px;
+    margin-top:130px;
+    width:100%;
+    text-algin:center;
+    background-color: #fff;
+
+}
+.topNavBox .hidden {
+    top: -130px;
+    opacity: 0;
+}
+
+.phoneNameFUN .tabControl{
+    display:flex;
+    position:relative;
+    justify-content:space-evenly;
+}
+.tabControl a{
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: background-color 0.3s ease;
+}
+.tabControl a:hover{
+    color:#ff6700;
+}
+
+.tabControl .button{
+
+    padding:5px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.tabControl .button:hover{
+    background-color:#ff6700;
+}
+.section_wrapper {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+}
+
+.base-info_container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.left {
+    width: 45%;
+    margin-right: 20px;
+}
+
+.left img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.right {
+    width: 50%;
+    float:right;
+}
+
+.product-details h1 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.price .price_num {
+    font-size: 1.2em;
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.module {
+    margin-bottom: 20px;
+}
+
+.module .title {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.type_info ul, .color_info ul, .storage_info ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.type_info li, .color_info li, .storage_info li {
+    display: inline-block;
+    margin-right: 10px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.type_info li:hover, .color_info li:hover, .storage_info li:hover {
+    background-color: #f1f1f1;
+}
+
+.number_info div {
+    display: flex;
+    align-items: center;
+}
+
+.number_info label {
+    cursor: pointer;
+    padding: 5px 10px;
+    background-color: #ddd;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.number_info label:hover {
+    background-color: #ccc;
+}
+
+.number_info input {
+    width: 50px;
+    text-align: center;
+    margin: 0 10px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.buy_module {
+    margin-top: 20px;
+}
+
+.buy_module button {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.buy_module button:hover {
+    background-color: #007bff;
+    transform:scale(0.9);
+}
+
+.buy_module p {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* 底部样式 */
+.footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #fff;
+    border-top: 1px solid #ddd;
+}
+
+.footer > div {
+    display: flex;
+    gap: 20px;
+}
+
+.footer p img {
+    width: 30px;
+    height: 30px;
+}
+

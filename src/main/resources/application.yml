@@ -1,0 +1,8 @@
+encoder:
+  crypt:
+    secret: ${random.uuid} #随机的密钥，使用uuid
+    strength: 6 #加密强度（4-31），决定盐加密时的运算强度
+
+spring:
+  main:
+    allow-bean-definition-overriding: true

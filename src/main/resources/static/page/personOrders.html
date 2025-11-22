@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/lib/layui-v2.5.5/css/layui.css}">
+    <script th:src="@{/js/jquery-3.6.0.js}" ></script>
+    <link rel="stylesheet" th:href="@{/css/phoneOrders.css}">
+    </link>
+</head>
+<body>
+
+
+<div class="container">
+
+
+    <div class="title" id="pro title">
+        <span>我的购物车</span>
+        <a th:href="@{/phone/bought}">继续购物</a>
+
+
+    </div>
+
+
+    <div class="orders-head" id="orders header">
+        <table>
+            <tr>
+                <td></td>
+                <td>商品名称</td>
+                <td>价格(元)</td>
+                <td>数量</td>
+                <td>套餐</td>
+                <td>小计(元)</td>
+                <td>操作</td>
+            </tr>
+        </table>
+
+
+
+    </div>
+
+
+
+
+
+
+
+        <div class="itemList" id="item list">
+
+
+
+            <table>
+                <tr>
+                    <td><i class="checkbox"></i></td>
+                    <td class="pic"><img></td>
+                    <td class="goods">
+                        <span class="phoneName"></span>
+                        <span class="phoneColorAndType"></span>
+                    </td>
+                    <td class="price">
+                        <span class="phonePrice"></span>
+                    </td>
+                    <td class="number">
+                        <label class="del">-</label>
+                        <input type="text" class="phoneNumber" id="inputNumber" value="1">
+                        <label class="add">+</label>
+                    </td>
+                    <td class="package">
+                        <span class="phonePackage"></span>
+                    </td>
+                    <td class="total"></td>
+                    <td class="operator">
+                        <div class="operator1">
+                            <span id="delete">删除</span>
+
+                        </div>
+                        <div class="operator2">
+                            <span id="modify">修改</span>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+
+        </div>
+
+
+
+    <div class="select buy" id="selectBuy">
+        <ul>
+            <li id="selectAll">
+                <i class="checkbox"></i>
+                <a>全选</a>
+            </li>
+            <li id="deleteAll">
+                <label>删除所有商品</label>
+            </li>
+        </ul>
+
+        <div class="total">
+            <p>总计：<span></span>元</p>
+            <div class="btn">
+                <button>去结算</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+</div>
+
+
+
+
+</body>
+</html>

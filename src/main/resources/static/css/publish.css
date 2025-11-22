@@ -1,0 +1,226 @@
+html{
+    height:100%;
+}
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+    height: 100%;
+}
+
+/* Ã¥Â¯Â¼Ã¨Ë†ÂªÃ¦Â ÂÃ¦Â Â·Ã¥Â¼Â */
+.header {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: transparent; /* Ã¥Ë†ÂÃ¥Â§â€¹Ã©â‚¬ÂÃ¦ËœÅ½Ã¨Æ’Å’Ã¦â„¢Â¯ */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top:10px;
+    margin-top:0px;
+    width: 100%;
+    z-index: 1000;
+}
+.header  img{
+    width: 40px;
+    height: 40px;
+}
+.logo {
+    font-size: 24px;
+    color: #ff6700;
+    margin-right:auto;
+}
+
+.header ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    text-align:center;
+}
+
+.header li{
+
+    display: inline-block;
+    margin: 0 10px;
+}
+
+.header a {
+    color: black;
+    text-decoration: none;
+    transition: color 0.3s;
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.8);
+
+}
+
+.header a:hover {
+    color: #ff6700;
+}
+
+
+
+
+.header input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.header .btn {
+    width:60px;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.header .btn:hover {
+    background-color: #0056b3;
+}
+
+
+
+#input-category{
+    width: 190px;
+    position:fixed;
+    right:100px;
+    top:60px;
+    background-color: #fff;
+    border-radius:5px;
+    display: none;
+    cursor: pointer;
+}
+#input-category .category-list{
+    background-color: rgb(255,255,255,0);
+    width: 100%;
+    display:block;
+
+}
+#input-category .category-list li{
+    font-family:"宋体";
+    font-size:18px;
+    display:flex;
+    justify-content:center;
+    text-align:center;
+    flex-direction:column;
+    color: #333;
+}
+#input-category li:hover{
+    color: #ff6700;
+}
+
+.layui-card-body {
+    display:flex;
+    background-color: #fff;
+    position:relative;
+    top:100px;
+    padding: 20px;
+    justify-content:space-around;
+    align-items:center;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    max-width: 700px;
+    margin: 40px auto;
+}
+
+/* 表单组通用样式 */
+.title, .content, #inline, .upload, .submit {
+    margin-bottom: 15px;
+}
+
+/* 标签样式 */
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* 输入框和文本区域样式 */
+.layui-card-body form input[type="text"],
+textarea,
+input[type="file"] {
+    width:100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    transition: border-color 0.3s;
+}
+
+/* 输入框聚焦时的样式 */
+input[type="text"]:focus,
+textarea:focus,
+input[type="file"]:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* 提交按钮样式 */
+.layui-card-body form input[type="submit"] {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100px;
+    font-size: 16px;
+    float:right;
+    transition: background-color 0.3s;
+}
+
+/* 提交按钮悬停时的样式 */
+input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+/* 上传部分的特殊处理 */
+.upload {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.upload label {
+    margin-right: 10px;
+}
+
+.upload input[type="file"] {
+    margin-top: 5px;
+}
+
+/* 产品系列选择部分 */
+#inline {
+    position: relative;
+}
+
+#input-category {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    z-index: 1;
+    width: 100%;
+    display: none;
+}
+
+.category-list {
+    list-style-type: none;
+    padding: 0;
+}
+
+.category-list li {
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.category-list li:hover {
+    background-color: #f0f0f0;
+}

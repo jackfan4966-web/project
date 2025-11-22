@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>x-Phone详情</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/vivoX200.css}">
+</head>
+<body>
+<div>
+    <div>
+        <header class="header" id="main-header">
+            <div>
+                <span>vivo X200</span>
+                <img th:src="@{/images/logo1.jpg}" alt="img">
+            </div>
+            <ul>
+                <li><a th:href="@{/phone}">首页</a></li>
+                <li class="menu-item" data-series="vivo系列">
+                    <a>vivo系列</a>
+                    <div class="content-section" id="content-menu">
+
+                    </div>
+                </li>
+                <li><a th:href="@{/phone/phone}">vivo系列</a></li>
+                <li><a>系列2</a></li>
+                <li><a>系列3</a></li>
+                <li><a>系列4</a></li>
+                <li><a>配件</a></li>
+                <li><a>服务</a></li>
+                <li><a>个人中心</a></li>
+            </ul>
+            <div class="nav">
+                <input type="text" placeholder="请输入关键词">
+                <button class="btn">搜索</button>
+            </div>
+        </header>
+    </div>
+    </div>
+
+<div class="topNavBox" id="navBox">
+    <div class="phoneNameFUN">
+        <div class="tabControl">
+            <a th:href="@{/phone/details}">
+                <div class="detail_nav">概览</div>
+            </a>
+            <a th:href="@{/phone/phoneParam}">
+                <div class="detail_nav">参数</div>
+            </a>
+            <a th:href="@{/phone/bought}">
+                <button class="button">购买</button>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="vivo-container">
+    <section class="top_img">
+        <img th:src="@{/static/VideoAndAudio/VIVOX200.png.avif}" alt="VIVO X200 手机展示图">
+    </section>
+
+    <div class="phone-detail">
+        <div class="image-gallery">
+            <section>
+                <img th:src="@{/static/VideoAndAudio/vivox200_1.png.avif}" alt="图片描述1">
+                <img th:src="@{/static/VideoAndAudio/vivoX200_2.1.jpg.avif}" alt="图片描述2">
+                <img th:src="@{/static/VideoAndAudio/navigation3.jpg.avif}" alt="图片描述3">
+            </section>
+        </div>
+
+        <div class="video-content">
+            <div class="video-display">
+                <p>视频展示</p>
+                <video autoplay loop controls>
+                    <source th:src="@{/static/VideoAndAudio/appearance.webm}" type="video/webm">
+                    您的浏览器不支持 video 标签。
+                </video>
+            </div>
+
+            <div class="video-description">
+                <p>
+                    蓝晶 × 天玑 9400 性能拉满，冷劲低耗。<br>
+                    全球首发蓝晶 x 天玑 9400。vivo 与联发科技共同打造第二代全大核 3nm 旗舰芯片，
+                    完整支持 V2 芯片影像能力，蓝晶芯片技术栈八大赛道深度调优，更成熟，更冷劲。
+                    蓝晶芯片技术栈联合研发
+                </p>
+                <video autoplay loop controls>
+                    <source th:src="@{/static/VideoAndAudio/performance.webm}" type="video/webm">
+                    您的浏览器不支持 video 标签。
+                </video>
+                <video autoplay loop controls>
+                    <source th:src="@{/static/VideoAndAudio/chip.webm}" type="video/webm">
+                    您的浏览器不支持 video 标签。
+                </video>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const header = document.getElementById('main-header');
+        let lastScrollTop = 0;
+        let ticking = false;
+
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    if (scrollTop > lastScrollTop&& scrollTop >  130) {
+                        // 向下滚动且超过一定距离时隐藏 header
+                        header.classList.add('hidden');
+                    }
+                    else {
+                        // 向上滚动或未超过一定距离时显示 header
+                        header.classList.remove('hidden');
+                    }
+
+                    lastScrollTop = scrollTop;
+                    ticking = false;
+                });
+
+                ticking = true;
+            }
+        });
+
+
+
+
+    });
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const topNavBox = document.getElementById('navBox');
+        let lastScrollTop = 0;
+        let ticking = false;
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (!ticking) {
+                window.requestAnimationFrame(function() {
+                    if (scrollTop > lastScrollTop && scrollTop > 130) {
+                        // 向下滚动且超过一定距离时隐藏 header
+                        topNavBox.classList.add('hidden');
+                    }
+                    else {
+                        // 向上滚动或未超过一定距离时显示 header
+                        topNavBox.classList.remove('hidden');
+                    }
+
+                    lastScrollTop = scrollTop;
+                    ticking = false;
+                });
+
+                ticking = true;
+            }
+        });
+
+
+    })
+</script>
+
+
+
+</body>
+</html>

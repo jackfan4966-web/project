@@ -1,0 +1,357 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.html{
+    height: 100%;
+}
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    height: 100%;
+}
+
+.header {
+    background-color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: top 0.3s ease, opacity 0.3s ease;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    top: 0;
+}
+
+/* 当需要隐藏 header 时应用此样式 */
+.header.hidden {
+    top: -70px; /* 根据 header 的高度调整 */
+    opacity: 0;
+}
+
+.header > div:first-child {
+    display: flex;
+    align-items: center;
+}
+
+.header span {
+    font-size: 24px;
+    color: #333;
+    width:80px;
+    margin-right: 0px;
+
+}
+
+.header img {
+    margin-right: 10px;
+    height: 50px;
+    vertical-align: middle;
+}
+
+.header ul{
+    list-style-type: none;
+    display:inline-block;
+    margin: 0;
+    padding: 0;
+    display:flex;
+    text-align:center;
+    justify-content:space-around;
+}
+
+.header li{
+
+    display: inline;
+    margin: 0 10px;
+}
+
+.header a {
+    color: black;
+    text-decoration: none;
+    transition: color 0.3s;
+    text-shadow: 0px 0px 5px rgba(255, 255, 255, 0.8);
+}
+
+.header a:hover {
+    color: #ff6700;
+}
+
+.header .nav {
+    margin-left: 0px;
+    display: flex;
+    gap: 10px;
+}
+
+.header input[type="text"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.header .btn {
+    width:60px;
+    padding: 8px 16px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.header .btn:hover {
+    background-color: #0056b3;
+}
+
+
+.container {
+    position:relative;
+    top:100px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+
+.title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.title span {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.title a {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.title a:hover {
+    text-decoration: underline;
+}
+
+.orders-head table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.orders-head th,
+.orders-head td {
+    border-bottom: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+.orders-head th {
+    background-color: #f4f4f4;
+    font-weight: bold;
+}
+
+
+
+.select.buy ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+}
+
+.select.buy li {
+    cursor:progress;
+    margin-right: 20px;
+}
+#deleteAll:hover{
+
+    background-color:#ddd;
+
+
+}
+
+
+.select.buy input[type="radio"] {
+    margin-right: 5px;
+}
+
+.select.buy .total {
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.select.buy .total p {
+    background-color:#FFFFFF;
+    width: 130px;
+    height: 40px;
+    position:relative;
+    left: 480px;
+    bottom:50px;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+.select.buy .btn button {
+    background-color: #FF3333;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    position:relative;
+    bottom:50px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.select.buy .btn button:hover {
+    background-color: #FF8888;
+}
+
+
+
+
+
+.phone-list-item {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+    display: flex;
+    align-items: center;
+}
+
+.phone-list-item:last-child {
+    border-bottom: none;
+}
+
+.phone-list-item td {
+    padding: 5px;
+}
+
+.check-col {
+    width: 5%;
+}
+
+.img-col img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.goods-col {
+    flex-grow: 1;
+}
+
+.price-col {
+    width: 15%;
+}
+
+.num-col {
+    width: 15%;
+    display: flex;
+    align-items: center;
+}
+
+.num-col span {
+    display: flex;
+    align-items: center;
+}
+
+.num-col a {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    text-align: center;
+    background-color: #f4f4f4;
+    border: 1px solid #ddd;
+    cursor: pointer;
+    margin: 0 5px;
+}
+
+.num-col a:hover {
+    background-color: #ddd;
+}
+
+.num-input {
+    width: 50px;
+    text-align: center;
+    border: 1px solid #ddd;
+    padding: 0;
+    margin: 0 5px;
+}
+
+.phone-package {
+    width: 15%;
+}
+
+.total-col {
+    width: 15%;
+    font-weight: bold;
+}
+
+.operate-col {
+    width: 10%;
+}
+
+.operate-col .delete-item {
+    color: red;
+    cursor: pointer;
+}
+
+.operate-col .delete-item:hover {
+    text-decoration: underline;
+}
+
+
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+
+    .title {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .title a {
+        margin-top: 10px;
+    }
+
+    .select.buy ul {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .select.buy li {
+        margin-bottom: 10px;
+        margin-right: 0;
+    }
+
+    .select.buy .total {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .select.buy .total p {
+        margin-bottom: 10px;
+    }
+
+    .phone-list-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .phone-list-item td {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
